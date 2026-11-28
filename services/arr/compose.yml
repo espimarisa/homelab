@@ -85,12 +85,8 @@ services:
     container_name: lidarr
     hostname: lidarr
     environment:
-      BEETS_DISCORD_WEBHOOK_URL: "${BEETS_DISCORD_WEBHOOK_URL}" # Pass Beets webhook URL for scripts.
       DOCKER_MODS: "linuxserver/mods:universal-package-install" # Add universal-package-install support.
-      GENIUS_API_KEY: "${GENIUS_API_KEY}" # Pass Genius API key for scripts.
-      INSTALL_PACKAGES: "beets chromaprint ffmpeg gettext-envsubst imagemagick py3-packaging py3-beautifulsoup4 py3-discogs-client py3-flask py3-langdetect py3-pyacoustid py3-pylast py3-requests"
-      FANARTTV_API_KEY: "${FANARTTV_API_KEY}" # Pass Fanart.tv API key for scripts.
-      LIDARR_API_KEY: "${LIDARR_API_KEY}" # Pass Lidarr API key for scripts.
+      INSTALL_PACKAGES: "beets chromaprint ffmpeg gettext-envsubst imagemagick py3-packaging py3-beautifulsoup4 py3-flask py3-langdetect py3-pyacoustid py3-pylast py3-requests"
       PGID: "${PGID}" # Group ID to run as.
       PUID: "${PUID}" # User ID to run as.
       TZ: "${TZ}" # Sets the timezone.
@@ -99,7 +95,6 @@ services:
       - 8686/tcp # Lidarr web interface reverse proxied at lidarr.${INTERNAL_DOMAIN}.
     volumes:
       - ./beets:/beets:ro # Beets configuration mount.
-      - ./scripts/custom-cont-init.d:/custom-cont-init.d:ro # Runs custom init scripts after mods install.
       - ./scripts:/scripts:ro # Scripts mount.
       - ${DOWNLOADS_PATH}:/downloads:rw # Download storage mount.
       - ${MEDIA_LIBRARY_PATH}:/library:rw # Media library mount.

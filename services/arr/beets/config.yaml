@@ -1,6 +1,6 @@
 directory: /library/music # Path to the music library.
 library: /config/beets/library.db # Save the database inside of the container.
-plugins: musicbrainz chroma lastgenre lyrics replaygain fetchart embedart scrub zero
+plugins: musicbrainz chroma lastgenre replaygain fetchart embedart scrub zero
 threaded: yes # Enable multithreading.
 original_date: yes # Prefer the original date over the issue date.
 per_disc_numbering: yes # Enable per-disk numbering.
@@ -40,7 +40,6 @@ chroma:
 fetchart:
   auto: yes # Automatically fetch album art.
   enforce_ratio: yes # Require album art to be 1:1.
-  fanarttv_key: "${FANARTTV_API_KEY}"
   high_resolution: yes # Retrieve artwork at the highest resolution.
   maxwidth: 1200 # Downscale album art to 1200x1200.
   minwidth: 250 # Require album art to be 250x250 or larger.
@@ -66,16 +65,6 @@ lastgenre:
   prefer_specific: yes # Use the most specific genre as the primary one.
   source: album # Use album genre data.
   title_case: yes # Convert genre tags to TitleCase.
-
-# Lyric fetching configuration.
-lyrics:
-  auto: yes # Automatically fetch lyrics.
-  fallback: "" # Reset lyrics if no match is found.
-  force: yes # Always fetch lyrics.
-  genius_api_key: "${GENIUS_API_KEY}"
-  keep_synced: yes # Do not re-write synced lyrics if they already exist.
-  sources: [lrclib, genius]
-  synced: yes # Prefer synced lyrics.
 
 # MusicBrainz configuration. Remove host and https if not self-hosting.
 musicbrainz:
