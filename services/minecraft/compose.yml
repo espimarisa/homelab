@@ -8,35 +8,47 @@ services:
     container_name: minecraft
     hostname: minecraft
     restart: unless-stopped
+    tty: true # Allows attaching to the tty.
+    stdin_open: true # Allows attaching to stdin_open.
     environment:
       DIFFICULTY: "${MINECRAFT_SERVER_DIFFICULTY:-normal}" # Sets the difficulty level.
       ENABLE_WHITELIST: "${MINECRAFT_SERVER_WHITELIST_ENABLED}" # Toggles whitelist support.
+      ENFORCE_WHITELIST: "TRUE" # Enforce the whitelist.
       EULA: "TRUE" # Accept the EULA.
       GID: "${PGID}" # Group ID to run as.
-      MEMORY: "8G" # Use an 8GB heap size.
+      ICON: ${MINECRAFT_SERVER_ICON_URL} # Icon URL for the server icon.
+      MEMORY: "6G" # Use a 6GB heap size.
       MODRINTH_ALLOWED_VERSION_TYPE: "alpha"
       MOTD: "${MINECRAFT_SERVER_MOTD}" # Sets the MOTD.
       OPS: "${MINECRAFT_SERVER_OPS}" # OPs.
-      SPAWN_PROTECTION: "1" # 1 chunk of spawn protection.
+      OVERRIDE_ICON: "TRUE" # Automatically update server icons.
+      SIMULATION_DISTANCE: "8" # Sets the simulation distance.
+      SPAWN_PROTECTION: "32" # 32 blocks of spawn protection.
+      STOP_DURATION: "60" # Give extra stop time.
+      STOP_SERVER_ANNOUNCE_DELAY: "30" # Announce when shutting down with a delay of 30 seconds.
       TYPE: "FABRIC" # Use a Fabric server.
       TZ: "${TZ}" # Sets the timezone.
       UID: "${PUID}" # User ID to run as.
       USE_MEOWICE_FLAGS: "TRUE" # Use optimal Java flags.
       VERSION: "${MINECRAFT_SERVER_VERSION}" # Sets the Minecraft version.
+      VIEW_DISTANCE: "12" # Sets the view distance.
       WHITELIST: "${MINECRAFT_SERVER_WHITELISTED_USERS}" # List of whitelisted users.
       MODRINTH_PROJECTS: |
+        alternate-current
+        audioplayer
         balm
         c2me-fabric
+        chunky
         clumps
-        collective
-        distanthorizons
+        debugify
+        discord-mc-chat
         essential-commands
         fabric-api
         fabric-language-kotlin
         fair-play-for-xaeros-maps
         ferrite-core
         forge-config-api-port
-        graves-mod
+        image2map
         jade
         jei
         journeymap
@@ -47,17 +59,23 @@ services:
         modernfix-mvus
         netherportalfix
         no-chat-reports
+        packet-fixer
+        polymer
+        pvp-toggle-mod
         private-chests
+        servercore
+        scalablelux
         simple-voice-chat
-        zconfig
-        zfastnoise
+        spark
+        universal-graves
+        vmp-fabric
     networks:
       - external
     volumes:
-      - minecraft-server:/data:rw # Minecraft server data volume.
+      - ${MINECRAFT_SERVER_DATA_PATH}:/data:rw # Minecraft server data path.
     ports:
       - 25565:25565 # Minecraft server port.
-      - 24454:24454/udp # Minecraft server voice chat mod port.
+      - 24454:24454/udp # Simple Voice Chat port.
     cap_drop: # Drop unnecessary permissions.
       - AUDIT_WRITE
       - MKNOD
@@ -77,8 +95,3 @@ networks:
   external:
     external: true
     name: external-network
-
-volumes:
-  minecraft-server:
-    external: true
-    name: minecraft-server-volume
