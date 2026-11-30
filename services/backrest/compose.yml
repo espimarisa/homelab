@@ -22,6 +22,7 @@ services:
     volumes:
       - ./scripts:/scripts:rw # Custom scripts.
       - /var/run/docker.sock:/var/run/docker.sock:ro # Docker socket mount.
+      - ${MINECRAFT_SERVER_DATA_PATH}:/mnt/minecraft:rw # Mounted minecraft server data.
       - ${BACKUPS_PATH}:/mnt/backups:rw # Mounted local backups HDD.
       - ${DOCKER_VOLUMES_PATH}:/mnt/docker-volumes:ro # Docker volumes mount.
       - ${IMMICH_UPLOADS_PATH}:/mnt/immich-uploads:ro # Immich uploads storage directory.
