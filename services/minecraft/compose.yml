@@ -47,6 +47,7 @@ services:
         fabric-language-kotlin
         fair-play-for-xaeros-maps
         ferrite-core
+        flan
         forge-config-api-port
         image2map
         jade
