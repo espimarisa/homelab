@@ -23,7 +23,7 @@ services:
       OPS: "${MINECRAFT_SERVER_OPS}" # OPs.
       OVERRIDE_ICON: "TRUE" # Automatically update server icons.
       SIMULATION_DISTANCE: "8" # Sets the simulation distance.
-      SPAWN_PROTECTION: "32" # 32 blocks of spawn protection.
+      SPAWN_PROTECTION: "0" # Disable vanilla spawn protection.
       STOP_DURATION: "60" # Give extra stop time.
       STOP_SERVER_ANNOUNCE_DELAY: "30" # Announce when shutting down with a delay of 30 seconds.
       TYPE: "FABRIC" # Use a Fabric server.
@@ -40,6 +40,7 @@ services:
         c2me-fabric
         chunky
         clumps
+        collective
         debugify
         discord-mc-chat
         essential-commands
@@ -51,8 +52,11 @@ services:
         forge-config-api-port
         image2map
         jade
+        jamlib
         jei
         journeymap
+        just-mob-heads
+        just-player-heads
         krypton
         ledger
         lithium
@@ -62,12 +66,14 @@ services:
         no-chat-reports
         packet-fixer
         polymer
-        pvp-toggle-mod
         private-chests
-        servercore
+        pvp-toggle-mod
+        rightclickharvest
         scalablelux
+        servercore
         simple-voice-chat
         spark
+        tabtps
         universal-graves
         vmp-fabric
     networks:
