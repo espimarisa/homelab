@@ -33,6 +33,7 @@ services:
       VERSION: "${MINECRAFT_SERVER_VERSION}" # Sets the Minecraft version.
       VIEW_DISTANCE: "12" # Sets the view distance.
       WHITELIST: "${MINECRAFT_SERVER_WHITELISTED_USERS}" # List of whitelisted users.
+      MAX_TICK_TIME: "-1" # Don't kill the server if it lags.
       MODRINTH_PROJECTS: |
         alternate-current
         audioplayer
