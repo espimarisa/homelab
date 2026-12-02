@@ -100,7 +100,7 @@ services:
     volumes:
       - ./beets:/beets:ro # Beets configuration and custom plugins mount.
       - ./scripts:/scripts:ro # Scripts mount.
-      - ./scripts/99-beets-config.sh:/custom-cont-init.d/99-beets-config.sh:ro # Render beets config on startup.
+      - ./scripts/custom-cont-init.d/99-beets-config.sh:/custom-cont-init.d/99-beets-config.sh:ro # Render beets config on startup.
       - ${DOWNLOADS_PATH}:/downloads:rw # Download storage mount.
       - ${MEDIA_LIBRARY_PATH}:/library:rw # Media library mount.
       - lidarr:/config:rw # Lidarr configuration volume.
