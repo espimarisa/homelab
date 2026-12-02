@@ -29,9 +29,7 @@ class NotifyAndLogPlugin(BeetsPlugin):
         if choice_name == "SKIP":
             paths = ", ".join(p.decode("utf-8", "replace") for p in task.paths)
             self._write_log("SKIPPED", paths)
-            self._send_discord(
-                f"⚠️ **Beets skipped** (needs manual `beet import -I`): `{paths}`"
-            )
+            self._send_discord(f"⚠️ **Beets skipped**): `{paths}`")
 
     def _write_log(self, status, detail):
         ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")

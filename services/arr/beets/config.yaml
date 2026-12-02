@@ -1,9 +1,9 @@
 pluginpath:
-  - /config/beets/plugins # custom plugins
+  - /beets/plugins # Custom plugins mounted from ./beets/plugins.
 
 directory: /library/music # Path to the music library.
 library: /config/beets/library.db # Save the database inside of the container.
-plugins: musicbrainz chroma replaygain fetchart embedart scrub zero notify_and_log
+plugins: musicbrainz chroma lastgenre lyrics replaygain fetchart embedart scrub zero notify_and_log
 threaded: yes # Enable multithreading.
 original_date: yes # Prefer the original date over the issue date.
 per_disc_numbering: yes # Enable per-disk numbering.
@@ -44,6 +44,7 @@ chroma:
 fetchart:
   auto: yes # Automatically fetch album art.
   enforce_ratio: yes # Require album art to be 1:1.
+  fanarttv_key: "${FANARTTV_API_KEY}"
   high_resolution: yes # Retrieve artwork at the highest resolution.
   maxwidth: 1200 # Downscale album art to 1200x1200.
   minwidth: 250 # Require album art to be 250x250 or larger.
@@ -59,16 +60,31 @@ embedart:
   remove_art_file: no # Do not remove the album art file.
 
 # Last.fm genre fetching configuration.
-# lastgenre:
-#   auto: yes # Automatically fetch genre data.
-#   canonical: yes # Use a canonicalization tree.
-#   count: 3 # Fetch the 3 most popular genres.
-#   fallback: "" # Reset genres if no data is found.
-#   force: yes # Always rewrite genre data.
-#   keep_existing: no # Do not keep existing genre data.
-#   prefer_specific: yes # Use the most specific genre as the primary one.
-#   source: album # Use album genre data.
-#   title_case: yes # Convert genre tags to TitleCase.
+lastfm:
+  api_key: "${LASTFM_API_KEY}"
+
+lastgenre:
+  auto: yes # Automatically fetch genre data.
+  canonical: yes # Use a canonicalization tree.
+  count: 3 # Fetch the 3 most popular genres.
+  fallback: "" # Reset genres if no data is found.
+  force: yes # Always rewrite genre data.
+  keep_existing: no # Do not keep existing genre data.
+  prefer_specific: yes # Use the most specific genre as the primary one.
+  source: album # Use album genre data.
+  title_case: yes # Convert genre tags to TitleCase.
+
+# Lyric fetching configuration.
+lyrics:
+  auto: yes # Automatically fetch lyrics.
+  fallback: "" # Reset lyrics if no match is found.
+  force: yes # Always fetch lyrics.
+  genius_api_key: "${GENIUS_API_KEY}"
+  keep_synced: yes # Do not re-write synced lyrics if they already exist.
+  lrclib:
+    url: http://lrclib:3300/api # Must include /api path.
+  sources: [lrclib, genius]
+  synced: yes # Prefer synced lyrics.
 
 # MusicBrainz configuration. Remove host and https if not self-hosting.
 musicbrainz:

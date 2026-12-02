@@ -15,6 +15,7 @@ readonly REQUIRED_VARS=(
 	"IMMICH_UPLOADS_PATH"
 	"LRCLIB_DATA_PATH"
 	"MEDIA_LIBRARY_PATH"
+	"MINECRAFT_SERVER_DATA_PATH"
 	"OPENCLOUD_UPLOADS_PATH"
 	"PGID"
 	"PUID"
@@ -93,7 +94,6 @@ readonly APPDATA_DIRECTORIES=(
 
 # Docker volumes to create.
 readonly VOLUMES=(
-	"arr-db-backups-volume"
 	"arr-db-config-volume"
 	"arr-db-data-volume"
 	"backrest-cache-volume"
@@ -107,7 +107,6 @@ readonly VOLUMES=(
 	"caddy-volume"
 	"chhoto-volume"
 	"dozzle-volume"
-	"gatus-db-backups-volume"
 	"gatus-db-config-volume"
 	"gatus-db-data-volume"
 	"gluetun-volume"
@@ -119,7 +118,6 @@ readonly VOLUMES=(
 	"jellyfin-config-volume"
 	"lidarr-volume"
 	"lrclib-volume"
-	"navidrome-backups-volume"
 	"navidrome-cache-volume"
 	"navidrome-data-volume"
 	"navidrome-plugins-volume"
@@ -150,7 +148,6 @@ readonly CHOWN_VOLUMES=(
 	"jellyfin-cache-volume"
 	"jellyfin-config-volume"
 	"lrclib-volume"
-	"navidrome-backups-volume"
 	"navidrome-cache-volume"
 	"navidrome-data-volume"
 	"navidrome-plugins-volume"

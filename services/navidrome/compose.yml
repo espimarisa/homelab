@@ -11,9 +11,6 @@ services:
     restart: unless-stopped
     user: "${PUID}:${PGID}" # Run as non-root user.
     environment:
-      ND_BACKUP_COUNT: "7" # Keep up to 7 backups.
-      ND_BACKUP_PATH: "/backups" # Store Navidrome backups in the backups volume.
-      ND_BACKUP_SCHEDULE: "0 5 * * *" # Backup every day at 5:00 AM.
       ND_CACHEFOLDER: "/cache" # Configures the cache path.
       ND_COVERARTQUALITY: "100" # Maximum quality cover art.
       ND_DATAFOLDER: "/data" # Configures the data path.
@@ -22,13 +19,16 @@ services:
       ND_ENABLEGRAVATAR: "true" # Enables Gravatar support for profile pictures.
       ND_ENABLEINSIGHTSCOLLECTOR: "false" # Opts out of telemetry.
       ND_ENABLESHARING: "true" # Enables the sharing API.
-      ND_TRANSCODING_ENABLECANCELLATION: "true" # Stop transcoding when cancelled.
+      ND_LASTFM_APIKEY: "${LASTFM_API_KEY}" # https://www.last.fm/api/authentication
+      ND_LASTFM_ENABLED: "true" # Enables Last.fm integrations.
+      ND_LASTFM_SECRET: "${LASTFM_API_SECRET}" # https://www.last.fm/api/authentication
       ND_PASSWORDENCRYPTIONKEY: "${NAVIDROME_ENCRYPTION_KEY}" # openssl rand -hex 32
       ND_PLUGINS_AUTORELOAD: "true" # Auto reload plugins.
       ND_PLUGINS_ENABLED: "true" # Enable plugins.
       ND_PLUGINS_FOLDER: "/plugins" # Load plugins from the plugins volume.
       ND_SCANNER_PURGEMISSING: "full" # Purge missing data when a full scan is ran.
       ND_SCANNER_SCHEDULE: "0 5 * * *" # Scan the library every day at 5:00 AM.
+      ND_TRANSCODING_ENABLECANCELLATION: "true" # Stop transcoding when cancelled.
       ND_UILOGINBACKGROUNDURL: "''" # Disable login backgrounds.
       ND_UIWELCOMEMESSAGE: "${NAVIDROME_WELCOME_MESSAGE:-}" # Sets a custom welcome message.
       SQLITE_TMPDIR: "/data" # Store SQLite migrations in /data.
@@ -39,7 +39,6 @@ services:
       - external
     volumes:
       - ${MEDIA_LIBRARY_PATH}/music:/music:ro # Music library storage bind.
-      - navidrome-backups:/backups:rw # Navidrome backups volume.
       - navidrome-cache:/cache:rw # Navidrome cache volume.
       - navidrome-data:/data:rw # Navidrome data volume.
       - navidrome-plugins:/plugins:rw # Navidrome plugins volume.
@@ -63,9 +62,6 @@ networks:
     name: external-network
 
 volumes:
-  navidrome-backups:
-    external: true
-    name: navidrome-backups-volume
   navidrome-cache:
     external: true
     name: navidrome-cache-volume
