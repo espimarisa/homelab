@@ -181,11 +181,11 @@ services:
     <<: *defaults
     image: *configarr-image
     container_name: configarr
-    hostname: configarr
+    hostname: configarrr
+    restart: "no" # oneshot
     env_file: ../../.env # Required for config parsing environment variables.
     user: "${PUID}:${PGID}" # Run as non-root user.
     environment:
-      CRON: "0 4 * * *" # Synchronize every day at 4:00 AM.
       RUN_ON_STARTUP: "true" # run on startup pls
       TZ: "${TZ}" # Sets the timezone.
     networks:
