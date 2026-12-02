@@ -188,9 +188,12 @@ services:
       TZ: "${TZ}" # Sets the timezone.
     networks:
       - external
+      - internal
     volumes:
       - ./configarr:/configarr/config:rw # Mount where the binary actually looks.
       - configarr:/configarr/repos:rw # Cloned TRaSH/Recyclarr repository storage.
+    tmpfs:
+      - "/tmp:uid=1000,gid=1000,mode=1777" # Required for read_only image.
     depends_on:
       lidarr:
         condition: service_healthy
