@@ -178,13 +178,14 @@ services:
 
   # Configarr: 'ARR profile synchronization tool. https://configarr.de/docs/configuration/config-file
   configarr:
-    <<: *defaults-ro
+    <<: *defaults
     image: *configarr-image
     container_name: configarr
     hostname: configarr
     env_file: ../../.env # Required for config parsing environment variables.
+    user: "${PUID}:${PGID}" # Run as non-root user.
     environment:
-      CONFIGARR_SCHEDULE: "0 4 * * *" # Synchronize every day at 4:00 AM.
+      CRON: "0 4 * * *" # Synchronize every day at 4:00 AM.
       RUN_ON_STARTUP: "true" # run on startup pls
       TZ: "${TZ}" # Sets the timezone.
     networks:
