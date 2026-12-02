@@ -190,7 +190,7 @@ services:
       - external
     volumes:
       - ./configarr:/configarr/config:rw # Mount where the binary actually looks.
-      - configarr:/configarr/var:rw # Configarr data and cloned repository storage.
+      - configarr:/configarr/repos:rw # Cloned TRaSH/Recyclarr repository storage.
     depends_on:
       lidarr:
         condition: service_healthy
