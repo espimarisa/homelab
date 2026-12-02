@@ -184,13 +184,12 @@ services:
     hostname: configarr
     env_file: ../../.env # Required for config parsing environment variables.
     environment:
-      CONFIGARR_CONFIG: "/configarr/etc/config.yml" # Point configarr at the /configarr/etc mount.
-      CONFIGARR_SCHEDULE: "0 5 * * *" # Synchronize every day at 5:00 AM.
+      CONFIGARR_SCHEDULE: "0 4 * * *" # Synchronize every day at 4:00 AM.
       TZ: "${TZ}" # Sets the timezone.
     networks:
       - external
     volumes:
-      - ./configarr:/configarr/etc:rw # Local configarr configuration file.
+      - ./configarr:/configarr/config:rw # Mount where the binary actually looks.
       - configarr:/configarr/var:rw # Configarr data and cloned repository storage.
     depends_on:
       lidarr:

@@ -59,7 +59,7 @@ services:
     environment:
       <<: *defaults-env
       POSTGRES_BACKUP_RETENTION: "7" # Keep up to 7 backups.
-      POSTGRES_BACKUP_SCHEDULE: "0 5 * * *" # Backup every day at 5:00 AM.
+      POSTGRES_BACKUP_SCHEDULE: "0 4 * * *" # Backup every day at 4:00 AM.
       POSTGRES_PASSWORD: "${VAULTWARDEN_DB_PASSWORD}" # Sets the PostgreSQL password.
     volumes:
       - vaultwarden-db-backups:/postgres/backup:rw # PostgreSQL backup storage volume.
