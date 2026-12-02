@@ -22,7 +22,7 @@ services:
       MOTD: "${MINECRAFT_SERVER_MOTD}" # Sets the MOTD.
       OPS: "${MINECRAFT_SERVER_OPS}" # OPs.
       OVERRIDE_ICON: "TRUE" # Automatically update server icons.
-      SIMULATION_DISTANCE: "8" # Sets the simulation distance.
+      SIMULATION_DISTANCE: "12" # Sets the simulation distance.
       SPAWN_PROTECTION: "0" # Disable vanilla spawn protection.
       STOP_DURATION: "60" # Give extra stop time.
       STOP_SERVER_ANNOUNCE_DELAY: "30" # Announce when shutting down with a delay of 30 seconds.

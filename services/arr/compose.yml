@@ -86,7 +86,8 @@ services:
     hostname: lidarr
     environment:
       DOCKER_MODS: "linuxserver/mods:universal-package-install" # Add universal-package-install support.
-      INSTALL_PACKAGES: "beets chromaprint ffmpeg gettext-envsubst imagemagick py3-packaging py3-beautifulsoup4 py3-flask py3-langdetect py3-pyacoustid py3-pylast py3-requests"
+      INSTALL_PACKAGES: "chromaprint ffmpeg gettext-envsubst imagemagick" # beets dependencies
+      BEETS_DISCORD_WEBHOOK_URL: "${BEETS_DISCORD_WEBHOOK_URL}" # Discord webhook URL for beets notifications.
       PGID: "${PGID}" # Group ID to run as.
       PUID: "${PUID}" # User ID to run as.
       TZ: "${TZ}" # Sets the timezone.
@@ -184,7 +185,7 @@ services:
     networks:
       - external
     volumes:
-      - ./configarr:/configarr/etc:rw # Local configarr configuration file.
+      - ./configarr:/configarr/config:rw # Local configarr configuration file.
       - configarr:/configarr/var:rw # Configarr data and cloned repository storage.
     depends_on:
       lidarr:

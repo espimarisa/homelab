@@ -1,6 +1,9 @@
+pluginpath:
+  - /config/beets/plugins # custom plugins
+
 directory: /library/music # Path to the music library.
 library: /config/beets/library.db # Save the database inside of the container.
-plugins: musicbrainz chroma lastgenre replaygain fetchart embedart scrub zero
+plugins: musicbrainz chroma replaygain fetchart embedart scrub zero notify_and_log
 threaded: yes # Enable multithreading.
 original_date: yes # Prefer the original date over the issue date.
 per_disc_numbering: yes # Enable per-disk numbering.
@@ -10,6 +13,7 @@ import:
   copy: no # Do not copy; let Lidarr handle moving.
   incremental: yes # Run incrementally.
   languages: en # Use transliterated artist names.
+  log: /config/beets-logs/import.log # Path to store log to.
   link: no # Do not use hardlinks; let Lidarr handle moving.
   move: no # Do not move; let Lidarr handle moving.
   quiet_fallback: skip # Do not import failed items in quiet mode.
@@ -55,16 +59,16 @@ embedart:
   remove_art_file: no # Do not remove the album art file.
 
 # Last.fm genre fetching configuration.
-lastgenre:
-  auto: yes # Automatically fetch genre data.
-  canonical: yes # Use a canonicalization tree.
-  count: 3 # Fetch the 3 most popular genres.
-  fallback: "" # Reset genres if no data is found.
-  force: yes # Always rewrite genre data.
-  keep_existing: no # Do not keep existing genre data.
-  prefer_specific: yes # Use the most specific genre as the primary one.
-  source: album # Use album genre data.
-  title_case: yes # Convert genre tags to TitleCase.
+# lastgenre:
+#   auto: yes # Automatically fetch genre data.
+#   canonical: yes # Use a canonicalization tree.
+#   count: 3 # Fetch the 3 most popular genres.
+#   fallback: "" # Reset genres if no data is found.
+#   force: yes # Always rewrite genre data.
+#   keep_existing: no # Do not keep existing genre data.
+#   prefer_specific: yes # Use the most specific genre as the primary one.
+#   source: album # Use album genre data.
+#   title_case: yes # Convert genre tags to TitleCase.
 
 # MusicBrainz configuration. Remove host and https if not self-hosting.
 musicbrainz:
