@@ -63,6 +63,7 @@ services:
         ledger
         lithium
         luckperms
+        ly-graves
         mezzconfig
         modernfix-mvus
         netherportalfix
@@ -79,7 +80,6 @@ services:
         spark
         tabtps
         tree-harvester
-        universal-graves
         vmp-fabric
     networks:
       - external
