@@ -6,7 +6,7 @@
 # Images, hoisted for ease of updating.
 x-bazarr-image: &bazarr-image "ghcr.io/hotio/bazarr:release-v1.6"
 x-byparr-image: &byparr-image "ghcr.io/thephaseless/byparr:latest"
-x-configarr-image: &configarr-image "ghcr.io/11notes/configarr:1"
+x-configarr-image: &configarr-image "ghcr.io/raydak-labs/configarr:1.41"
 x-lidarr-image: &lidarr-image "lscr.io/linuxserver/lidarr:develop"
 x-prowlarr-image: &prowlarr-image "ghcr.io/11notes/prowlarr:3.1"
 x-radarr-image: &radarr-image "ghcr.io/11notes/radarr:7.0"
@@ -185,13 +185,14 @@ services:
     env_file: ../../.env # Required for config parsing environment variables.
     environment:
       CONFIGARR_SCHEDULE: "0 4 * * *" # Synchronize every day at 4:00 AM.
+      RUN_ON_STARTUP: "true" # run on startup pls
       TZ: "${TZ}" # Sets the timezone.
     networks:
       - external
       - internal
     volumes:
-      - ./configarr:/configarr/config:rw # Mount where the binary actually looks.
-      - configarr:/configarr/repos:rw # Cloned TRaSH/Recyclarr repository storage.
+      - ./configarr:/app/config:rw # Local configarr configuration file.
+      - configarr:/app/repos:rw # Cloned TRaSH/Recyclarr repository storage.
     tmpfs:
       - "/tmp:uid=1000,gid=1000,mode=1777" # Required for read_only image.
     depends_on:
