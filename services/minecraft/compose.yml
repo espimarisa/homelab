@@ -49,6 +49,7 @@ services:
         fabric-api
         fabric-language-kotlin
         fair-play-for-xaeros-maps
+        fallingtree
         ferrite-core
         flan
         forge-config-api-port
@@ -79,7 +80,6 @@ services:
         snowball-and-egg-knockback
         spark
         tabtps
-        tree-harvester
         vmp-fabric
     networks:
       - external
