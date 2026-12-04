@@ -45,6 +45,7 @@ services:
         collective
         debugify
         discord-mc-chat
+        double-doors
         essential-commands
         fabric-api
         fabric-language-kotlin
@@ -76,11 +77,13 @@ services:
         rightclickharvest
         scalablelux
         servercore
+        skeleton-horse-spawn
         simple-voice-chat
         snowball-and-egg-knockback
         spark
         tabtps
         vmp-fabric
+        zombie-horse-spawn
     networks:
       - external
     volumes:
