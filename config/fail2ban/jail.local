@@ -1,0 +1,10 @@
+[DEFAULT]
+backend = polling
+
+[sshd]
+enabled = true
+port = ssh
+logpath = /var/log/auth.log
+backend = polling
+action = %(action_)s
+         discord

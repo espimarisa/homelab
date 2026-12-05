@@ -149,12 +149,6 @@ endpoints:
     group: Media Management
     url: ${SOCKET_PROXY_URL}/bazarr/json
 
-  # Byparr.
-  - name: Byparr
-    <<: *defaults-container
-    group: Media Management
-    url: ${SOCKET_PROXY_URL}/byparr/json
-
   # Lidarr.
   - name: Lidarr
     <<: *defaults-container

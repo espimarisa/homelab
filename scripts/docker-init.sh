@@ -19,13 +19,15 @@ readonly REQUIRED_VARS=(
 	"OPENCLOUD_UPLOADS_PATH"
 	"PGID"
 	"PUID"
+	"STORAGE_PATH"
 	"TZ"
 	"UMASK"
 )
 
-# Sources environment variables from .env.
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ENV_FILE="${SCRIPT_DIR}/../.env"
+# Resolve paths relative to repository root.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+ENV_FILE="${REPO_ROOT}/.env"
 SUDO=""
 
 # Reads the environment variable file.
@@ -54,8 +56,13 @@ if [ "$(id -u)" -ne 0 ]; then
 	echo "Script not run as root. Using 'sudo' for privileged commands."
 fi
 
-# Fetches submodules.
-git submodule update --init --recursive
+# Fetches submodules from the repo root.
+echo "Updating git submodules..."
+if [ -n "${SUDO_USER-}" ]; then
+	sudo -u "$SUDO_USER" git -C "$REPO_ROOT" submodule update --init --recursive
+else
+	git -C "$REPO_ROOT" submodule update --init --recursive
+fi
 
 # Download directories to create.
 readonly DOWNLOADS_DIRECTORIES=(
@@ -85,11 +92,28 @@ readonly MEDIA_LIBRARY_DIRECTORIES=(
 	"tv-shows"
 )
 
-# Appdata directories to create.
-readonly APPDATA_DIRECTORIES=(
-	"immich"
-	"lrclib"
-	"opencloud"
+# Base host bind-mount directories that need creation and ownership.
+readonly HOST_BIND_DIRS=(
+	"${APPDATA_PATH}"
+	"${BACKUPS_PATH}"
+	"${DOWNLOADS_INCOMPLETE_PATH}"
+	"${DOWNLOADS_PATH}"
+	"${DOWNLOADS_PERMASEED_PATH}"
+	"${IMMICH_UPLOADS_PATH}"
+	"${LRCLIB_DATA_PATH}"
+	"${MEDIA_LIBRARY_PATH}"
+	"${MINECRAFT_SERVER_DATA_PATH}"
+	"${OPENCLOUD_UPLOADS_PATH}"
+	"${STORAGE_PATH}"
+)
+
+# Distinct drive mountpoints monitored by Beszel via /extra-filesystems/<name>.
+readonly BESZEL_DRIVE_MOUNTS=(
+	"${APPDATA_PATH}"
+	"${BACKUPS_PATH}"
+	"${DOWNLOADS_INCOMPLETE_PATH}"
+	"${DOWNLOADS_PERMASEED_PATH}"
+	"${STORAGE_PATH}"
 )
 
 # Docker volumes to create.
@@ -147,7 +171,6 @@ readonly CHOWN_VOLUMES=(
 	"dozzle-volume"
 	"jellyfin-cache-volume"
 	"jellyfin-config-volume"
-	"lrclib-volume"
 	"navidrome-cache-volume"
 	"navidrome-data-volume"
 	"navidrome-plugins-volume"
@@ -161,7 +184,6 @@ readonly CHOWN_VOLUMES=(
 )
 
 # Function to create directories.
-# Ensures the base path exists even if no subdirectories are provided.
 create_dirs() {
 	local base_path="$1"
 	shift
@@ -179,9 +201,9 @@ create_dirs() {
 # Function to create a Docker volume.
 create_volume() {
 	local volume_name="$1"
-	if ! docker volume inspect "$volume_name" &>/dev/null; then
+	if ! $SUDO docker volume inspect "$volume_name" &>/dev/null; then
 		echo "Creating Docker volume: $volume_name"
-		docker volume create "$volume_name" >/dev/null
+		$SUDO docker volume create "$volume_name" >/dev/null
 	else
 		echo "Docker volume '$volume_name' already exists."
 	fi
@@ -204,14 +226,13 @@ create_network() {
 		"--subnet=$ipv6_subnet"
 	)
 
-	# Handle Internal Flag
 	if [[ "$internal_flag" == "internal" || "$internal_flag" == "true" ]]; then
 		network_args+=("--internal")
 	fi
 
-	if ! docker network inspect "$network_name" &>/dev/null; then
+	if ! $SUDO docker network inspect "$network_name" &>/dev/null; then
 		echo "Creating Docker network: $network_name"
-		docker network create "${network_args[@]}" "$network_name"
+		$SUDO docker network create "${network_args[@]}" "$network_name" >/dev/null
 	else
 		echo "Docker network '$network_name' already exists."
 	fi
@@ -219,11 +240,19 @@ create_network() {
 
 # Creates bind mount directories on the host.
 echo -e "\nCreating bind mount directories..."
+for base_dir in "${HOST_BIND_DIRS[@]}"; do
+	create_dirs "$base_dir"
+done
+
 create_dirs "$DOWNLOADS_PATH" "${DOWNLOADS_DIRECTORIES[@]}"
 create_dirs "$DOWNLOADS_INCOMPLETE_PATH" "${DOWNLOADS_INCOMPLETE_DIRECTORIES[@]}"
-create_dirs "$DOWNLOADS_PERMASEED_PATH"
-create_dirs "$APPDATA_PATH" "${APPDATA_DIRECTORIES[@]}"
 create_dirs "$MEDIA_LIBRARY_PATH" "${MEDIA_LIBRARY_DIRECTORIES[@]}"
+
+# Creates Beszel filesystem marker directories.
+echo -e "\nCreating Beszel filesystem markers..."
+for drive in "${BESZEL_DRIVE_MOUNTS[@]}"; do
+	create_dirs "${drive}/.beszel"
+done
 
 # Creates Docker networks.
 echo -e "\nCreating Docker networks..."
@@ -240,48 +269,28 @@ done
 # Set ownership of volumes by dynamically inspecting their mount point.
 echo -e "\nSetting volume permissions..."
 for volume in "${CHOWN_VOLUMES[@]}"; do
-	# Dynamically grab the mountpoint from Docker
-	VOLUME_MOUNTPOINT=$(docker volume inspect --format '{{ .Mountpoint }}' "$volume" 2>/dev/null || true)
+	VOLUME_MOUNTPOINT=$($SUDO docker volume inspect --format '{{ .Mountpoint }}' "$volume" 2>/dev/null || true)
 
 	if [ -z "$VOLUME_MOUNTPOINT" ]; then
-		echo "Error: Could not determine mountpoint for volume '$volume'. Skipping."
+		echo "Error: Could not determine mountpoint for volume '$volume'. Skipping." >&2
 		continue
 	fi
 
-	# Check if the path exists.
-	# Use sudo test because the docker root dir (usually /var/lib/docker) is restricted.
 	if $SUDO test -d "$VOLUME_MOUNTPOINT"; then
 		echo "Setting ownership for volume: '$volume' at '$VOLUME_MOUNTPOINT' to ${PUID}:${PGID}"
 		$SUDO chown -R "${PUID}:${PGID}" "$VOLUME_MOUNTPOINT"
 	else
-		echo "Warning: Volume path '$VOLUME_MOUNTPOINT' does not exist or is not accessible."
+		echo "Warning: Volume path '$VOLUME_MOUNTPOINT' does not exist or is not accessible." >&2
 	fi
 done
 
-# Sets ownership of the main bind mount directories on the host.
+# Sets ownership and permissions of the main bind mount directories on the host.
 echo -e "\nSetting bind mount permissions..."
-echo "Setting ownership for host directories..."
-
-$SUDO chown -R "${PUID}:${PGID}" \
-	"${APPDATA_PATH}" \
-	"${BACKUPS_PATH}" \
-	"${DOWNLOADS_INCOMPLETE_PATH}" \
-	"${DOWNLOADS_PATH}" \
-	"${DOWNLOADS_PERMASEED_PATH}" \
-	"${IMMICH_UPLOADS_PATH}" \
-	"${OPENCLOUD_UPLOADS_PATH}" \
-	"${MEDIA_LIBRARY_PATH}"
-
-# Set permissions of the main bind mount directories on the host.
-echo "Setting permissions for host directories..."
-$SUDO chmod -R 775 \
-	"${APPDATA_PATH}" \
-	"${BACKUPS_PATH}" \
-	"${DOWNLOADS_INCOMPLETE_PATH}" \
-	"${DOWNLOADS_PATH}" \
-	"${DOWNLOADS_PERMASEED_PATH}" \
-	"${IMMICH_UPLOADS_PATH}" \
-	"${OPENCLOUD_UPLOADS_PATH}" \
-	"${MEDIA_LIBRARY_PATH}"
+for dir in "${HOST_BIND_DIRS[@]}"; do
+	echo "Applying ownership (${PUID}:${PGID}) and directory permissions on ${dir}..."
+	$SUDO chown -R "${PUID}:${PGID}" "$dir"
+	$SUDO find "$dir" -type d -exec chmod 775 {} +
+	$SUDO find "$dir" -type f -exec chmod 664 {} +
+done
 
 echo -e "\nInitial setup complete!"

@@ -1,0 +1,7 @@
+#!/bin/bash
+WEBHOOK_URL=""
+
+# smartd passes the alert text via the SMARTD_MESSAGE variable
+if [ -n "$SMARTD_MESSAGE" ]; then
+    curl -s -H "Content-Type: application/json" -d "{\"content\": \"🚨 **SMART Alert:** $SMARTD_MESSAGE\"}" --max-time 10 "$WEBHOOK_URL" > /dev/null 2>&1 &
+fi

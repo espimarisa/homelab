@@ -1,0 +1,9 @@
+# Sync the appdata array every night at 5:00 AM
+0 5 * * * { echo Appdata Sync Started:"; /usr/bin/snapraid -c /etc/snapraid-appdata.conf sync -q; ech>
+
+# Scrub the appdata array every night at 5:30 AM
+30 5 * * * { echo "Appdata Scrub Started:"; /usr/bin/snapraid -c /etc/snapraid-appdata.conf scrub -q; >
+
+# Sync the main array every day EXCEPT Friday at 6:00 AM
+0 6 * * 0-4,6 { echo "Main Sync Started:"; /usr/bin/snapraid sync -q; echo "Main Sync Finished: \$>
+0 6 * * 5 { echo "Main Friday Sync & Scrub Started:"; /usr/bin/snapraid sync -q && /usr/bin/snapraid s>

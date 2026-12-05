@@ -1,0 +1,7 @@
+{
+	"ipv6": true,
+	"fixed-cidr-v6": "",
+	"experimental": false,
+	"ip6tables": true,
+	"exec-opts": ["native.cgroupdriver=cgroupfs"]
+}

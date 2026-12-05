@@ -1,11 +1,10 @@
 # 'ARR application stack: Combined compose file for 'ARR apps.
-# Lidarr, Sonarr, Radarr, Prowlarr, Bazarr, Byparr, Unpackerr, and Configarr.
+# Lidarr, Sonarr, Radarr, Prowlarr, Bazarr, Unpackerr, and Configarr.
 # arr-db is included in ../postgresql for maintainability.
 
 ---
 # Images, hoisted for ease of updating.
 x-bazarr-image: &bazarr-image "ghcr.io/hotio/bazarr:release-v1.6"
-x-byparr-image: &byparr-image "ghcr.io/thephaseless/byparr:latest"
 x-configarr-image: &configarr-image "ghcr.io/raydak-labs/configarr:1.41"
 x-lidarr-image: &lidarr-image "lscr.io/linuxserver/lidarr:develop"
 x-prowlarr-image: &prowlarr-image "ghcr.io/11notes/prowlarr:3.1"
@@ -158,23 +157,6 @@ services:
       - ${DOWNLOADS_PATH}:/downloads:rw # Download storage mount.
       - ${MEDIA_LIBRARY_PATH}:/library:rw # Media library mount.
       - radarr:/radarr/etc:rw # Radarr configuration volume.
-
-  # Byparr: Captcha solver and session cookie scraper. https://github.com/ThePhaseless/Byparr
-  byparr:
-    <<: *defaults-ro
-    image: *byparr-image
-    container_name: byparr
-    network_mode: service:gluetun # Route all traffic through gluetun.
-    networks: [] # Cleared to reset defaults.
-    read_only: false # Do not run in read_only mode.
-    user: "${PUID}:${PGID}" # Run as non-root user.
-    tmpfs: [] # Reset.
-    volumes:
-      - /etc/localtime:/etc/localtime:ro # Sets the timezone.
-    depends_on:
-      gluetun:
-        condition: service_healthy
-        restart: true
 
   # Configarr: 'ARR profile synchronization tool. https://configarr.de/docs/configuration/config-file
   configarr:
