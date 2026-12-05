@@ -20,6 +20,8 @@ services:
     networks:
       - external
       - internal
+    tmpfs:
+      - "/tmp:uid=${PUID},gid=${PGID}"
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - dozzle:/data:rw
