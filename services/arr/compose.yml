@@ -10,7 +10,7 @@ x-lidarr-image: &lidarr-image "lscr.io/linuxserver/lidarr:develop"
 x-prowlarr-image: &prowlarr-image "ghcr.io/11notes/prowlarr:3.1"
 x-radarr-image: &radarr-image "ghcr.io/11notes/radarr:7.0"
 x-sonarr-image: &sonarr-image "ghcr.io/11notes/sonarr:4.0"
-x-unpackerr-image: &unpackerr-image "ghcr.io/unpackerr/unpackerr:v1.1"
+x-unpackerr-image: &unpackerr-image "ghcr.io/unpackerr/unpackerr:1.1"
 
 # Default container options.
 x-defaults: &defaults
