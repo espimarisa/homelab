@@ -49,11 +49,13 @@ services:
         essential-commands
         fabric-api
         fabric-language-kotlin
+        fabricplots
         fair-play-for-xaeros-maps
         fallingtree
         ferrite-core
         flan
         forge-config-api-port
+        graves-mod
         image2map
         jade
         jamlib
@@ -63,9 +65,11 @@ services:
         just-player-heads
         krypton
         ledger
+        litematica
+        litematica-server-paster
         lithium
         luckperms
-        ly-graves
+        malilib
         mezzconfig
         modernfix-mvus
         netherportalfix
@@ -77,8 +81,8 @@ services:
         rightclickharvest
         scalablelux
         servercore
-        skeleton-horse-spawn
         simple-voice-chat
+        skeleton-horse-spawn
         snowball-and-egg-knockback
         spark
         tabtps
@@ -102,7 +106,7 @@ services:
       resources:
         limits:
           cpus: 8
-          memory: 8G
+          memory: 10G
     security_opt:
       - no-new-privileges:true # Prevent privilege escalation.
 
