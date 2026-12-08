@@ -37,6 +37,7 @@ services:
       MODRINTH_PROJECTS: |
         accelerated-decay
         alternate-current
+        audaki-cart-engine
         audioplayer
         balm
         c2me-fabric
