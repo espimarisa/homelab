@@ -46,6 +46,7 @@ services:
         collective
         debugify
         discord-mc-chat
+        dimensional-inventories
         double-doors
         essential-commands
         fabric-api
