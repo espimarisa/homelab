@@ -68,7 +68,6 @@ services:
         krypton
         ledger
         litematica
-        litematica-server-paster
         lithium
         luckperms
         malilib
@@ -83,6 +82,7 @@ services:
         rightclickharvest
         scalablelux
         servercore
+        servux
         simple-voice-chat
         skeleton-horse-spawn
         snowball-and-egg-knockback
