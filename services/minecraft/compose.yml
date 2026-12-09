@@ -45,8 +45,8 @@ services:
         clumps
         collective
         debugify
-        discord-mc-chat
         dimensional-inventories
+        discord-mc-chat
         double-doors
         essential-commands
         fabric-api
@@ -57,7 +57,6 @@ services:
         ferrite-core
         flan
         forge-config-api-port
-        graves-mod
         image2map
         jade
         jamlib
@@ -88,6 +87,7 @@ services:
         snowball-and-egg-knockback
         spark
         tabtps
+        universal-graves
         vmp-fabric
         zombie-horse-spawn
     networks:
