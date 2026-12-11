@@ -43,6 +43,7 @@ services:
       # vivecraft
 
       MODRINTH_PROJECTS: |
+        advancements_plus
         alternate-current
         architectury-api
         audioplayer
