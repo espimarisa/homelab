@@ -23,12 +23,12 @@ services:
       MOTD: "${MINECRAFT_SERVER_MOTD}" # Sets the server MOTD.
       OPS: "${MINECRAFT_SERVER_OPS}" # List of OP'd users. Only for first run.
       OVERRIDE_ICON: "TRUE" # Automatically update server icons.
-      PAUSE_WHEN_EMPTY_SECONDS: "-1"
       SEED: "${MINECRAFT_SERVER_SEED}" # Sets the seed. Only for first run.
       SIMULATION_DISTANCE: "12" # Sets the simulation distance.
       SPAWN_PROTECTION: "0" # Disable vanilla spawn protection.
       STOP_DURATION: "60" # Give extra stop time.
       STOP_SERVER_ANNOUNCE_DELAY: "30" # Announce when shutting down with a delay of 30 seconds.
+      SYNC_CHUNK_WRITES: "FALSE"
       TYPE: "FABRIC" # Use a Fabric server.
       TZ: "${TZ}" # Sets the timezone.
       UID: "${PUID}" # User ID to run as.
@@ -38,30 +38,28 @@ services:
       WHITELIST: "${MINECRAFT_SERVER_WHITELISTED_USERS}" # List of whitelisted users. Only for first run.
 
       # Need to be updated!
-      # audaki-cart-engine - optional, just faster rails. easy to add in. probably replaced soon, buggy, was an experiment
-      # dimensional-inventories - optional, but required for plots, not sure if i even want it
-      # fabricplots - optional, can add in later, not sure if i even want it
-      # fair-play-for-xaeros-maps - optional, just disables cave stuff serverside, can be added later
-      # ferrite-core - optional, performance, can be added later
-      # no-chat-reports - really important, waiting hopefully
-      # vivecraft - optional, for 1 person, can be added later
-      # discord-mc-chat - updated, just commented out right now
+      # ferrite-core
+      # no-chat-reports
+      # vivecraft
 
       MODRINTH_PROJECTS: |
         alternate-current
         architectury-api
         audioplayer
         balm
-        betterdoors
         c2me-fabric
         chest-locksign
         chunksmith
         clumps
         collective
         debugify
+        discord-mc-chat
+        double-doors
         essentialsfabric
+        express-carts
         fabric-api
         fabric-language-kotlin
+        fair-play-for-xaeros-maps
         fallingtree
         fast_leaf_decay
         flan
@@ -70,15 +68,17 @@ services:
         jade
         jamlib
         jei
+        just-mob-heads
+        just-player-heads
         krypton
         leashall
         lithium
         luckperms
         mezzconfig
         modernfix-mvus
-        more-heads
         netherportalfix
         packet-fixer
+        placeholder-api
         polymer
         rightclickharvest
         scalablelux
@@ -107,11 +107,11 @@ services:
       - SETPCAP
       - SYS_CHROOT
       - SYS_PTRACE
-    # deploy:
-    #   resources:
-    #     limits:
-    #       cpus: 8
-    #       memory: 10G
+    deploy:
+      resources:
+        limits:
+          cpus: 8
+          memory: 10G
     security_opt:
       - no-new-privileges:true # Prevent privilege escalation.
 
