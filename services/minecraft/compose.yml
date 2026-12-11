@@ -78,6 +78,7 @@ services:
         modernfix-mvus
         netherportalfix
         packet-fixer
+        pickup-notifications
         placeholder-api
         polymer
         rightclickharvest
