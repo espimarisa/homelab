@@ -13,15 +13,18 @@ services:
     environment:
       DIFFICULTY: "${MINECRAFT_SERVER_DIFFICULTY:-normal}" # Sets the difficulty level.
       ENABLE_WHITELIST: "${MINECRAFT_SERVER_WHITELIST_ENABLED}" # Toggles whitelist support.
-      ENFORCE_WHITELIST: "TRUE" # Enforce the whitelist.
+      ENFORCE_WHITELIST: "TRUE" # Enforce the whitelist, kick people before connecting if unwhitelisted.
       EULA: "TRUE" # Accept the EULA.
       GID: "${PGID}" # Group ID to run as.
       ICON: ${MINECRAFT_SERVER_ICON_URL} # Icon URL for the server icon.
-      MEMORY: "6G" # Use a 6GB heap size.
-      MODRINTH_ALLOWED_VERSION_TYPE: "alpha"
-      MOTD: "${MINECRAFT_SERVER_MOTD}" # Sets the MOTD.
-      OPS: "${MINECRAFT_SERVER_OPS}" # OPs.
+      MAX_TICK_TIME: "-1" # Don't kill the server if it lags. Wtf
+      MEMORY: "8G" # Use a 8GB heap size.
+      MODRINTH_ALLOWED_VERSION_TYPE: "alpha" # Allows downloading alpha versions of stuff.
+      MOTD: "${MINECRAFT_SERVER_MOTD}" # Sets the server MOTD.
+      OPS: "${MINECRAFT_SERVER_OPS}" # List of OP'd users. Only for first run.
       OVERRIDE_ICON: "TRUE" # Automatically update server icons.
+      PAUSE_WHEN_EMPTY_SECONDS: "-1"
+      SEED: "${MINECRAFT_SERVER_SEED}" # Sets the seed. Only for first run.
       SIMULATION_DISTANCE: "12" # Sets the simulation distance.
       SPAWN_PROTECTION: "0" # Disable vanilla spawn protection.
       STOP_DURATION: "60" # Give extra stop time.
@@ -31,63 +34,63 @@ services:
       UID: "${PUID}" # User ID to run as.
       USE_MEOWICE_FLAGS: "TRUE" # Use optimal Java flags.
       VERSION: "${MINECRAFT_SERVER_VERSION}" # Sets the Minecraft version.
-      VIEW_DISTANCE: "12" # Sets the view distance.
-      WHITELIST: "${MINECRAFT_SERVER_WHITELISTED_USERS}" # List of whitelisted users.
-      MAX_TICK_TIME: "-1" # Don't kill the server if it lags.
+      VIEW_DISTANCE: "16" # Sets the view distance.
+      WHITELIST: "${MINECRAFT_SERVER_WHITELISTED_USERS}" # List of whitelisted users. Only for first run.
+
+      # Need to be updated!
+      # audaki-cart-engine - optional, just faster rails. easy to add in. probably replaced soon, buggy, was an experiment
+      # dimensional-inventories - optional, but required for plots, not sure if i even want it
+      # fabricplots - optional, can add in later, not sure if i even want it
+      # fair-play-for-xaeros-maps - optional, just disables cave stuff serverside, can be added later
+      # ferrite-core - optional, performance, can be added later
+      # no-chat-reports - really important, waiting hopefully
+      # vivecraft - optional, for 1 person, can be added later
+      # discord-mc-chat - updated, just commented out right now
+
       MODRINTH_PROJECTS: |
-        accelerated-decay
         alternate-current
-        audaki-cart-engine
+        architectury-api
         audioplayer
         balm
+        betterdoors
         c2me-fabric
-        chunky
+        chest-locksign
+        chunksmith
         clumps
         collective
         debugify
-        dimensional-inventories
-        discord-mc-chat
-        double-doors
-        essential-commands
+        essentialsfabric
         fabric-api
         fabric-language-kotlin
-        fabricplots
-        fair-play-for-xaeros-maps
         fallingtree
-        ferrite-core
+        fast_leaf_decay
         flan
         forge-config-api-port
         image2map
         jade
         jamlib
         jei
-        journeymap
-        just-mob-heads
-        just-player-heads
         krypton
-        ledger
-        litematica
+        leashall
         lithium
         luckperms
-        malilib
         mezzconfig
         modernfix-mvus
+        more-heads
         netherportalfix
-        no-chat-reports
         packet-fixer
         polymer
-        private-chests
-        pvp-toggle-mod
         rightclickharvest
         scalablelux
         servercore
         servux
+        silkier-touch
         simple-voice-chat
         skeleton-horse-spawn
-        snowball-and-egg-knockback
         spark
-        tabtps
+        styled-nicknames
         universal-graves
+        veinminer
         vmp-fabric
         zombie-horse-spawn
     networks:
@@ -104,11 +107,11 @@ services:
       - SETPCAP
       - SYS_CHROOT
       - SYS_PTRACE
-    deploy:
-      resources:
-        limits:
-          cpus: 8
-          memory: 10G
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: 8
+    #       memory: 10G
     security_opt:
       - no-new-privileges:true # Prevent privilege escalation.
 
