@@ -46,6 +46,7 @@ services:
         advancements_plus
         alternate-current
         architectury-api
+        beautified-chat-server
         audioplayer
         balm
         c2me-fabric
