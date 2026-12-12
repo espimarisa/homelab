@@ -43,12 +43,13 @@ services:
       # vivecraft
 
       MODRINTH_PROJECTS: |
+        accelerated-decay
         advancements_plus
         alternate-current
         architectury-api
-        beautified-chat-server
         audioplayer
         balm
+        beautified-chat-server
         c2me-fabric
         chest-locksign
         chunksmith
@@ -63,7 +64,6 @@ services:
         fabric-language-kotlin
         fair-play-for-xaeros-maps
         fallingtree
-        fast_leaf_decay
         flan
         forge-config-api-port
         image2map
