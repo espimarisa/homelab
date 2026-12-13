@@ -38,7 +38,6 @@ services:
       WHITELIST: "${MINECRAFT_SERVER_WHITELISTED_USERS}" # List of whitelisted users. Only for first run.
 
       # Need to be updated!
-      # ferrite-core
       # no-chat-reports
       # vivecraft
 
@@ -64,6 +63,7 @@ services:
         fabric-language-kotlin
         fair-play-for-xaeros-maps
         fallingtree
+        ferrite-core
         flan
         forge-config-api-port
         image2map
@@ -76,6 +76,7 @@ services:
         leashall
         lithium
         luckperms
+        mapsyncer-for-xaeroworldmap
         mezzconfig
         modernfix-mvus
         netherportalfix
