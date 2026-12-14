@@ -38,7 +38,6 @@ services:
       WHITELIST: "${MINECRAFT_SERVER_WHITELISTED_USERS}" # List of whitelisted users. Only for first run.
 
       # Need to be updated!
-      # no-chat-reports
       # vivecraft
 
       MODRINTH_PROJECTS: |
@@ -56,13 +55,13 @@ services:
         collective
         debugify
         discord-mc-chat
+        distanthorizons
         double-doors
         essentialsfabric
         express-carts
         fabric-api
         fabric-language-kotlin
         fair-play-for-xaeros-maps
-        fallingtree
         ferrite-core
         flan
         forge-config-api-port
@@ -80,6 +79,7 @@ services:
         mezzconfig
         modernfix-mvus
         netherportalfix
+        no-chat-reports
         packet-fixer
         pickup-notifications
         placeholder-api
@@ -92,6 +92,7 @@ services:
         skeleton-horse-spawn
         spark
         styled-nicknames
+        tree-harvester
         universal-graves
         veinminer
         vmp-fabric
@@ -114,7 +115,7 @@ services:
       resources:
         limits:
           cpus: 8
-          memory: 10G
+          memory: 12G
     security_opt:
       - no-new-privileges:true # Prevent privilege escalation.
 
