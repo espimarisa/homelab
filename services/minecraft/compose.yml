@@ -62,6 +62,7 @@ services:
         fabric-api
         fabric-language-kotlin
         fair-play-for-xaeros-maps
+        fallingtree
         ferrite-core
         flan
         forge-config-api-port
@@ -92,7 +93,6 @@ services:
         skeleton-horse-spawn
         spark
         styled-nicknames
-        tree-harvester
         universal-graves
         veinminer
         vmp-fabric
